@@ -99,3 +99,24 @@ cd backend
 node tests/test_api.js
 ```
 All tests verify endpoint registrations, logins, readiness updates, notes, and exam gradings, confirming a fully stable server build.
+
+---
+
+## Deployment
+
+### Backend on Vercel
+1. Create a Vercel project from the repository and set the root directory to `backend`.
+2. Set these environment variables in the Vercel project settings:
+   - `MONGODB_URI`
+   - `MONGODB_DB_NAME` if you want a specific database name
+   - `JWT_SECRET`
+3. Deploy the project. Vercel uses `backend/api/index.js` as the serverless entrypoint.
+
+### Frontend on Vercel
+1. Create a second Vercel project and set the root directory to `frontend`.
+2. Set `VITE_API_URL` to your deployed backend API URL, for example `https://your-backend-project.vercel.app/api`.
+3. Deploy the frontend project.
+
+### Notes
+- Do not keep production secrets in the repository.
+- If you redeploy the backend under a new Vercel domain, update `VITE_API_URL` in the frontend project settings.
